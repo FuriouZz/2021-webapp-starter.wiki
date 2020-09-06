@@ -1,7 +1,13 @@
+**This module is added by default.**
 
-## `asset-pipeline` module (default module)
+- [Setup](#setup)
+- [Options](#options)
 
-Options available:
+### Setup
+
+TODO
+
+### Options
 
 ```ts
 type Options = {

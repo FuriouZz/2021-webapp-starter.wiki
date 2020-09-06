@@ -1,8 +1,15 @@
-**This module is added by default to the starter.**
+**This module is added by default.**
+
+- [Setup](#setup)
+- [Options](#options)
+- [Example](#example)
+
+### Setup
 
 This module generate files. By default the `output` is `scripts/generated`.
+Files are generated before Webpack compilation.
 
-Options available:
+### Options
 
 ```ts
 type Options = {
@@ -17,6 +24,8 @@ type FileData = {
   content: () => Promise<string> | string
 }
 ```
+
+### Example
 
 Here an example of how we declare `asset_path` and `asset_url` function globally.
 

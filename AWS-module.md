@@ -1,0 +1,53 @@
+**This module is optional.**
+
+- [Setup](#setup)
+- [Options](#options)
+
+### Setup
+
+This module enables you gzip and upload to an S3 bucket. **This module was only tested on OSX.**
+
+`aws-cli` command line is required.
+
+Go to `config/moduless.ts` and add these lines:
+
+```ts
+  "aws": {
+    enabled: true,
+    path: "modules/aws",
+  },
+```
+
+### Options
+
+```ts
+type Options = {
+  aws: {
+    // Enable deployment after compilation
+    enabled: boolean
+
+    // Does not execute any command, only prints
+    debug?: boolean
+
+    // AWS things
+    profile?: string
+    region?: string
+    bucket: string
+    cloudfront?: InvalidationOption
+    exceptions?: Record<string, ObjectDescription>
+  }
+}
+
+interface ObjectDescription {
+  contentType: string,
+  contentEncoding: string
+}
+
+interface InvalidationOption {
+  profile?: string
+  region?: string
+  debug?: boolean
+  distribution_id: string
+  paths: string[]
+}
+```
