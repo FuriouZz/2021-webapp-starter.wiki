@@ -1,4 +1,7 @@
-This module enables you compile `js/ts` files. It exposes the Transformer API to create your own transformation.
+**This module is added by default to the starter.**
+
+With this module, you can compile your `js/ts` into `.js`.
+Moreover, it exposes the Transformer API to create your own transformation.
 
 Options available:
 
@@ -20,7 +23,20 @@ type Options = {
 type Visitor = (node: ts.Node, factory: ts.NodeFactory) => ts.Node | undefined
 ```
 
-Example from `asset-pipeline` module:
+The example below shows how we convert `asset_url` and `asset_path` call into an URL from the manifest of the `asset-pipeline`.
+
+```ts
+// This code
+const flags_url = asset_url("flags.png")
+
+// become this one
+const flags_url = "./assets/flags.png"
+
+// or this one if an host is given
+const flags_url = "http://my.cdn.com/assets/flags.png"
+```
+
+This transform replace `asset_path()` and `asset_url()` calls to a `require()` one. With `require()`, Webpack resolve the path and emit the file if it exists otherwise it throws an error.
 
 ```ts
 // ...
@@ -65,78 +81,17 @@ Example from `asset-pipeline` module:
 // ...
 ```
 
-Now this code :
+Has `asset_url` and `asset_path` does not exist, Typescript consider these calls as an error.
+Thanks to `file-generator` module and `page-data` module, we generate these typings to fix the issue.
 
-`main.ts`
+`scripts/generated/assets.d.ts`
 ```ts
-const target = "@ejs: env.target";
-```
+import { PAGE } from "./PAGE.ts"
 
-will render this one
-
-`main.js`
-```ts
-const target = "development";
-```
-
-## `asset-pipeline` module (default module)
-
-Options available:
-
-```ts
-type Options = {
-  assets: {
-    pipeline: Pipeline,
-    appSource: Source,
-    rules: {
-      file: RuleSetConditions,
-      raw: RuleSetConditions,
-    }
-  }
-}
-
-type RuleSetConditions = string | RegExp | ((path: string) => boolean)
-```
-
-## `file-generator` module (default module)
-
-This module generate files. By default the `output` is `scripts/generated`.
-
-Options available:
-
-```ts
-type Options = {
-  generate: {
-    output: string,
-    files: FileData[]
-  }
-}
-
-type FileData = {
-  filename: string,
-  content: () => Promise<string> | string
+declare global {
+  export function asset_path(key: keyof typeof PAGE["assets"]): string
+  export function asset_url(key: keyof typeof PAGE["assets"]): string
 }
 ```
 
-Example from `asset-pipeline` module:
-
-```ts
-// ...
-
-  modules(config) {
-    config.generate.files.push({
-      filename: "assets.d.ts",
-      content() {
-        let content = ""
-        content += `import { PAGE } from "./${basename(config.pageData.filename, extname(config.pageData.filename))}"\n`
-        content += `declare global {\n`
-        content += `  export function asset_path(key: keyof typeof PAGE["assets"]): string\n`
-        content += `  export function asset_url(key: keyof typeof PAGE["assets"]): string\n`
-        content += `}\n`
-        return content
-      }
-    })
-  }
-
-// ...
-```
+Thanks to this typings and VSCode autocompletion, you can have the list of all the asset available.
