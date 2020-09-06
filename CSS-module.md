@@ -1,10 +1,13 @@
 **This module is optional.**
 
+- [Description](#description)
 - [Setup](#setup)
 
-### Setup
+### Description
 
 This module enables you compile `.styl` files.
+
+### Setup
 
 Go to `config/modules.ts` and add these lines:
 

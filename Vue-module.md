@@ -1,11 +1,14 @@
 **This module is optional.**
 
+- [Description](#description)
 - [Setup](#setup)
 - [Options](#options)
 
-### Setup
+### Description
 
 This module enables you compile `.vue` files.
+
+### Setup
 
 Go to `config/modules.ts` and add these lines:
 

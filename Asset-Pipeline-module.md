@@ -1,9 +1,9 @@
 **This module is added by default.**
 
-- [Setup](#setup)
+- [Description](#description)
 - [Options](#options)
 
-### Setup
+### Description
 
 TODO
 

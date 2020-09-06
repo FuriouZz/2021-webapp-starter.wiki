@@ -1,12 +1,15 @@
 **This module is optional.**
 
+- [Description](#description)
 - [Setup](#setup)
 - [Options](#options)
 - [Example](#example)
 
-### Setup
+### Description
 
 This module enables you import data from an Airtable, generally locale data for internalization.
+
+### Setup
 
 Go to `config/modules.ts` and add these lines:
 

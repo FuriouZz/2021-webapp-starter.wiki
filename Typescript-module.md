@@ -1,10 +1,10 @@
 **This module is added by default.**
 
-- [Setup](#setup)
+- [Description](#description)
 - [Options](#options)
 - [Example](#example)
 
-### Setup
+### Description
 
 With this module, you can compile your `js/ts` into `.js`.
 Moreover, it exposes the Transformer API to create your own transformation.

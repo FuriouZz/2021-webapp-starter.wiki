@@ -1,5 +1,6 @@
 **This module is optional.**
 
+- [Description](#description)
 - [Setup](#setup)
 - [Options](#options)
 - [Example](#example)
@@ -7,9 +8,11 @@
 - [Create a layout](#create-a-layout)
 - [With `typescript` transformer](#with-typescript-transformer)
 
-### Setup
+### Description
 
 This module enables you compile `.ejs` files.
+
+### Setup
 
 Go to `config/modules.ts` and add these lines:
 

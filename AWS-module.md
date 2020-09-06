@@ -1,11 +1,14 @@
 **This module is optional.**
 
+- [Description](#description)
 - [Setup](#setup)
 - [Options](#options)
 
-### Setup
+### Description
 
 This module enables you gzip and upload to an S3 bucket. **This module was only tested on OSX.**
+
+### Setup
 
 `aws-cli` command line is required.
 

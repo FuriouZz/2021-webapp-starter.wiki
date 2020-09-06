@@ -1,10 +1,10 @@
 **This module is added by default.**
 
-- [Setup](#setup)
+- [Description](#description)
 - [Options](#options)
 - [Example](#example)
 
-### Setup
+### Description
 
 This module append data to `PAGE` variable. This module works with `file-generator` to create `scripts/generated/PAGE.ts`.
 

@@ -1,10 +1,10 @@
 **This module is added by default.**
 
-- [Setup](#setup)
+- [Description](#description)
 - [Options](#options)
 - [Example](#example)
 
-### Setup
+### Description
 
 This module generate files. By default the `output` is `scripts/generated`.
 Files are generated before Webpack compilation.
