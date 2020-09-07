@@ -1,3 +1,19 @@
+Hey folks! This is my new web application starter. Yes, another one for another year.
+Each year needs evolves and tech changes. I am not really an "early-bird" tech addict, but I take time to evaluate them and adapt my starter in consequences.
+Why not use X framework or X starter ? Well I like tech, I like coding stuff and I like creating things. This is simply for *The Joy of Creating* and sharing knowledges. I do not really like to be stuck to a framework or a library, I want to keep learning.
+
+## Features
+
+* Configuration organized by module
+* Build configuration is a module itself
+* Environments renamed to `Targets`
+* PreRender your page with `Pre Render SPA` module
+* Use `.vue` file
+* Create your own Typescript transform
+* Generate files and typings
+
+Check [here](Breaking Changes)
+
 ## Starters
 
 * [Minimalist](https://github.com/FuriouZz/2021-webapp-starter/tree/master)
