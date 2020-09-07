@@ -49,7 +49,7 @@ This transform replace `asset_path()` and `asset_url()` calls to a `require()` o
 ```ts
 // ...
 
-  modules({ typescript, ejs, assets }) {
+  onModulesUpdate({ typescript, ejs, assets }) {
     typescript.visitors.push((node, factory) => {
       if (ts.isCallExpression(node) && /asset_(url|path)/.test(node.expression.getText()) && node.arguments.length === 1) {
         const { pipeline } = assets

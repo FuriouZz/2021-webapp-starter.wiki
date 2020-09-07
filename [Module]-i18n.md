@@ -87,7 +87,7 @@ Here an example with few entries and below the json rendered.
 
 ```ts
 // ...
-  modules({ i18n }) {
+  onModulesUpdate({ i18n }) {
     i18n.apiKey = process.env["AIRTABLE_API_KEY"]
     i18n.tables["demo"] = {
       appId: process.env["AIRTABLE_APP_ID"],

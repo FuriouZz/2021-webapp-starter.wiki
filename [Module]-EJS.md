@@ -45,7 +45,7 @@ type Options = {
 In this example, we expose `asset-pipeline` helpers and `env` variables:
 
 ```ts
-  modules({ ejs, assets }) {
+  onModulesUpdate({ ejs, assets }) {
     // Add asset_path() helper
     ejs.helpers.asset_path = function () {
       const source_path = this.context.resourcePath

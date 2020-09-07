@@ -28,7 +28,7 @@ The example below shows how the manifest of the `asset-pipeline` is exposed.
 ```ts
 // ...
 
-  modules({ assets }) {
+  onModulesUpdate({ assets }) {
     config.pageData.datas.push(async (data) => {
       assets.pipeline.fetch(true)
       const entries = Object.entries(assets.pipeline.manifest.export("output_key"))

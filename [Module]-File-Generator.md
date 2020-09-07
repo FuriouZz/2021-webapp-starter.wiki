@@ -32,7 +32,7 @@ Here an example of how we declare `asset_path` and `asset_url` function globally
 ```ts
 // ...
 
-  modules(config) {
+  onModulesUpdate(config) {
     config.generate.files.push({
       filename: "assets.d.ts",
       content() {
