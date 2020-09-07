@@ -3,6 +3,7 @@
 - [Description](#description)
 - [Setup](#setup)
 - [Options](#options)
+- [Example](#example)
 
 ### Description
 
@@ -88,4 +89,26 @@ type Options = {
     }
   }
 }
+```
+
+### Example
+
+```ts
+export default CreateWebpackConfig({
+
+  onModulesUpdate({ typescript, preRenderSPA, env }) {
+    preRenderSPA.enabled = !env.server
+    preRenderSPA.routes.push('/hello', '/hola')
+  },
+
+  // ...
+
+  onWebpackUpdate({ webpack, env }) {
+    if (env.server) {
+      // Do not forget to enable historyApiFallback with VueRouter.mode = "history"
+      webpack.devServer.historyApiFallback = true
+    }
+  }
+
+})
 ```
