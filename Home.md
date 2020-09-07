@@ -1,3 +1,8 @@
+## Starters
+
+* [Minimalist](https://github.com/FuriouZz/2021-webapp-starter/tree/master)
+* [Vue](https://github.com/FuriouZz/2021-webapp-starter/tree/vue)
+
 ## General
 
 * [Architecture](Architecture)
