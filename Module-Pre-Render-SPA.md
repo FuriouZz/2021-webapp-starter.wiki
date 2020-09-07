@@ -8,6 +8,8 @@
 
 This module enables you to pre-render your page.
 
+Read the [PreRenderSpaPlugin](https://github.com/chrisvfritz/prerender-spa-plugin) documentation for more information.
+
 ### Setup
 
 Go to `config/modules.ts` and add these lines:

@@ -8,6 +8,8 @@
 
 TODO
 
+See documentation [Asset-pipeline](https://github.com/wk-js/asset-pipeline/tree/v3)
+
 ### Options
 
 ```ts
