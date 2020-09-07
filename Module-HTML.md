@@ -7,6 +7,8 @@
 
 This module handles every entry with `tag: "html"`. It takes care to inject scripts and styles for you and a couple more things. If you want to resolve URLs, replace your `.html` file to `.ejs` file and `<%= asset_path(key) %>` or `<%= asset_url(key) %>`.
 
+Read the documentation of [HTMLWebpackPlugin](https://github.com/jantimon/html-webpack-plugin)
+
 ### Options
 
 ```ts

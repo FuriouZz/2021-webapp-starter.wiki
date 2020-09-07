@@ -2,6 +2,7 @@
 
 - [Description](#description)
 - [Options](#options)
+- [Example](#example)
 
 ### Description
 
@@ -22,4 +23,55 @@ type Options = {
 }
 
 type RuleSetConditions = string | RegExp | ((path: string) => boolean)
+```
+
+### Example
+
+```ts
+// ...
+
+  onAssetsUpdate(config) {
+    const { pipeline } = config.assets
+
+    // Change output
+    pipeline.resolve.output("dist")
+
+    // Typescript
+    const scripts = pipeline.source.add("app/scripts")
+    scripts.file.add("main.ts", {
+      output: { ext: ".js" },
+      cache: config.env.cache,
+      tag: 'entry', // This is a Webpack entry
+    })
+
+    // Views
+    const views = pipeline.source.add("app/views")
+    views.file.ignore("**/_*.ejs") // Ignore partials
+    views.file.add("**/*.ejs", {
+      output: { ext: ".html" },
+      cache: false,
+      tag: 'html' // This HTMLWebpackPlugin entry
+    })
+
+    // Stylus
+    const styles = pipeline.source.add("app/styles")
+    styles.file.add("common.styl", {
+      output: { ext: ".css" },
+      cache: config.env.cache,
+      tag: 'entry' // This is a Webpack entry
+    })
+
+    // Assets
+    const assets = pipeline.source.add("app/assets")
+    assets.file.add("**/*", {
+      output: { dir: "assets/#{output.dir}" },
+      cache: config.env.cache ? {
+        dir: "assets/#{output.dir}",
+        name: "#{output.name}-#{output.hash}",
+      } : false,
+      tag: "asset",
+    })
+  },
+
+// ...
 ```
