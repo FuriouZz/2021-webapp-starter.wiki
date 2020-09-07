@@ -1,6 +1,6 @@
 Hey folks! This is my new web application starter. Yes, another one for another year.
 Each year needs evolves and tech changes. I am not really an "early-bird" tech addict, but I take time to evaluate them and adapt my starter in consequences.
-Why not use X framework or X starter ? Well I like tech, I like coding stuff and I like creating things. This is simply for *The Joy of Creating* and sharing knowledges. I do not really like to be stuck to a framework or a library, I want to keep learning.
+Why not use X framework or X starter ? Well I like tech, I like coding stuff and I like creating things. This is simply for *The Joy of Creating* (taken from [Rune](https://rune-rs.github.io/rune/foreword.html) developer) and sharing knowledges. I do not really like to be stuck to a framework or a library, I want to keep learning.
 
 ## Features
 
