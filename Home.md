@@ -12,7 +12,7 @@ Why not use X framework or X starter ? Well I like tech, I like coding stuff and
 * Create your own Typescript transform
 * Generate files and typings
 
-Check [here](Breaking Changes)
+Check [here](Breaking-Changes)
 
 ## Starters
 
