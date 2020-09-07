@@ -79,11 +79,11 @@ i18n:
 
 `config/targets/release.yml`
 ```yml
+# Extend another environment file
+extend: development.yml
+
 # Here, I override env options
 env:
-  # Extend another environment file
-  extend: development.yml
-
   # Enable watch mode
   watch: false
 
