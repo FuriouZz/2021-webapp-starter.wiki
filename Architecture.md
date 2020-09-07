@@ -15,7 +15,7 @@
 ### `config` architecture
 
 * `config/build.ts` configure build configuration
-* `config/modules.ts` enable/disable modules
+* `config/modules.jsonc` enable/disable modules (JSON with Comments)
 * `config/tsconfig.json` for `./config` (Updated automatically at each module activation)
 * `config/workflow` Main configuration code
 * `config/modules` Custom modules

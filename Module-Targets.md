@@ -14,16 +14,16 @@ By default, targets path is `config/targets/`.
 
 ### Setup
 
-Go to `config/modules.ts` and add these lines:
+Go to `config/modules.jsonc` and add these lines:
 
-```ts
+```jsonc
   "targets": {
-    enabled: true,
-    path: "modules/targets",
-    devDependencies: {
-      "js-yaml": "3.13.1",
+    "enabled": true,
+    "path": "modules/targets",
+    "devDependencies": {
+      "js-yaml": "3.13.1"
     }
-  },
+  }
 ```
 
 ### Options

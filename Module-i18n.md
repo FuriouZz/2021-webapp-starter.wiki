@@ -11,18 +11,18 @@ This module enables you import data from an Airtable, generally locale data for 
 
 ### Setup
 
-Go to `config/modules.ts` and add these lines:
+Go to `config/modules.jsonc` and add these lines:
 
-```ts
+```jsonc
   "i18n": {
-    enabled: true,
-    path: "modules/i18n",
-    devDependencies: {
+    "enabled": true,
+    "path": "modules/i18n",
+    "devDependencies": {
       "@types/airtable": "^0.5.6",
       "airtable": "^0.7.2",
-      "kramed": "^0.5.6",
+      "kramed": "^0.5.6"
     }
-  },
+  }
 ```
 
 ### Options

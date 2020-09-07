@@ -1,34 +1,30 @@
-It needs an `Options` type and to be declared at `config/modules.ts`
+It needs an `Options` type and to be declared at `config/modules/my-module/module.ts`
 
-## Update `config/modules.ts`
+## Update `config/modules.jsonc`
 
-```ts
-import { ConfigureModules } from "./workflow/config"
-
-ConfigureModules({
-
+```jsonc
   // ...
 
   "my-module": {
     // Enable your modue
-    enabled: true,
+    "enabled": true,
 
     // Set the path
-    path: "modules/my-module",
+    "path": "modules/my-module",
 
     // Add needed package
-    dependencies: {},
+    "dependencies": {},
 
     // Add needed development packages
-    devDependencies: {},
+    "devDependencies": {}
   }
 
-})
+  // ...
 ```
 
 ## Create your module
 
-Create `modules/my-module/module.ts`
+Create `config/modules/my-module/module.ts`
 
 ```ts
 import { WK } from "../../types"
@@ -37,7 +33,7 @@ export type Options = {
   myModule: {}
 }
 
-export const Hooks: WK.ModuleHooks = {
+export const Hooks: WK.ModuleHooks<Options> = {
 
   // First hook executed to create the option objectS
   options() {

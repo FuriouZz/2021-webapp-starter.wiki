@@ -10,20 +10,21 @@ This module enables you compile `.vue` files.
 
 ### Setup
 
-Go to `config/modules.ts` and add these lines:
+Go to `config/modules.jsonc` and add these lines:
 
-```ts
+```jsonc
   "vue": {
-    enabled: true,
-    path: "modules/vue",
-    dependencies: {
+    "enabled": true,
+    "path": "modules/vue",
+    "dependencies": {
       "vue": "2.6.12",
+      "vue-router": "^3.4.3"
     },
-    devDependencies: {
+    "devDependencies": {
       "vue-loader": "15.9.3",
       "vue-template-compiler": "2.6.12"
-    },
-  },
+    }
+  }
 ```
 
 ### Options

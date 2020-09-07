@@ -12,13 +12,13 @@ This module enables you gzip and upload to an S3 bucket. **This module was only 
 
 `aws-cli` command line is required.
 
-Go to `config/moduless.ts` and add these lines:
+Go to `config/modules.jsonc` and add these lines:
 
-```ts
+```jsonc
   "aws": {
-    enabled: true,
-    path: "modules/aws",
-  },
+    "enabled": true,
+    "path": "modules/aws"
+  }
 ```
 
 ### Options

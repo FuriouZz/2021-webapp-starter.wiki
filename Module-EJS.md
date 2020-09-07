@@ -14,18 +14,18 @@ This module enables you compile `.ejs` files.
 
 ### Setup
 
-Go to `config/modules.ts` and add these lines:
+Go to `config/modules.jsonc` and add these lines:
 
-```ts
+```jsonc
   "ejs": {
-    // enabled: true,
-    path: "modules/ejs",
-    devDependencies: {
+    "enabled": true,
+    "path": "modules/ejs",
+    "devDependencies": {
       "@types/lodash.template": "4.4.6",
       "lodash.template": "4.5.0",
-      "front-matter": "3.0.1",
+      "front-matter": "3.0.1"
     }
-  },
+  }
 ```
 
 ### Options

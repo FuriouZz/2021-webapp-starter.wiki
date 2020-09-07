@@ -12,13 +12,13 @@ Read the [PreRenderSpaPlugin](https://github.com/chrisvfritz/prerender-spa-plugi
 
 ### Setup
 
-Go to `config/modules.ts` and add these lines:
+Go to `config/modules.jsonc` and add these lines:
 
-```ts
+```jsonc
   "pre-render-spa": {
-    enabled: true,
-    path: "modules/pre-render-spa",
-    devDependencies: {
+    "enabled": true,
+    "path": "modules/pre-render-spa",
+    "devDependencies": {
       "prerender-spa-plugin": "3.4.0"
     }
   }

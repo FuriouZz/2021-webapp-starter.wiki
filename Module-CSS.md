@@ -9,15 +9,15 @@ This module enables you compile `.styl` files.
 
 ### Setup
 
-Go to `config/modules.ts` and add these lines:
+Go to `config/modules.jsonc` and add these lines:
 
-```ts
+```jsonc
   "css": {
-    enabled: true,
-    path: "modules/css",
-    devDependencies: {
+    "enabled": true,
+    "path": "modules/css",
+    "devDependencies": {
       "css-loader": "4.2.2",
       "extract-css-chunks-webpack-plugin": "^4.7.5"
     }
-  },
+  }
 ```

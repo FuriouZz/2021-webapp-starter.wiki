@@ -9,16 +9,16 @@ This module enables you to make a zip of your bundle after compilation.
 
 ### Setup
 
-Go to `config/modules.ts` and add these lines:
+Go to `config/modules.jsonc` and add these lines:
 
-```ts
+```jsonc
   "zip": {
-    enabled: true,
-    path: "modules/zip",
-    devDependencies: {
-      "jszip": "^3.5.0",
+    "enabled": true,
+    "path": "modules/zip",
+    "devDependencies": {
+      "jszip": "^3.5.0"
     }
-  },
+  }
 ```
 
 Options available:

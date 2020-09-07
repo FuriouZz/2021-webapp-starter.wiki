@@ -9,18 +9,18 @@ This module enables you compile `.styl` files.
 
 ### Setup
 
-Go to `config/modules.ts` and add these lines:
+Go to `config/modules.jsonc` and add these lines:
 
-```ts
+```jsonc
   "stylus": {
-    enabled: true,
-    path: "modules/stylus",
-    devDependencies: {
+    "enabled": true,
+    "path": "modules/stylus",
+    "devDependencies": {
       "@types/stylus": "^0.48.33",
       "stylus": "^0.54.8",
       "stylus-loader": "^3.0.2",
       "css-loader": "4.2.2",
       "extract-css-chunks-webpack-plugin": "^4.7.5"
     }
-  },
+  }
 ```
