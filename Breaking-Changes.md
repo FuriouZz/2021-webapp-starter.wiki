@@ -24,6 +24,8 @@ Or you can directly use `require()`, but you must the relative path of the asset
 const flags = require("../assets/flags.png")
 ```
 
+The advantage of `asset_url()` over `require()` is autocompletion.
+
 ### Vue template resolve `src/href/...` attributes (changes)
 
 If you use `.vue` files, you can directly set `src` attribute to your image/video/audio and all media tags. `asset_url()` and `asset_path()` are not required in Vue template.
