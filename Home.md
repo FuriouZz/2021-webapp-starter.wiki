@@ -7,7 +7,7 @@ Why not use X framework or X starter ? Well I like tech, I like coding stuff and
 * Configuration organized by module
 * Build configuration is a module itself
 * Environments renamed to `Targets`
-* PreRender your page with `Pre Render SPA` module
+* PreRender your page with [Pre Render SPA module](https://github.com/FuriouZz/2021-webapp-starter/wiki/Module-Pre-Render-SPA)
 * Use `.vue` file
 * Create your own [Typescript transform](https://github.com/FuriouZz/2021-webapp-starter/wiki/Module-Typescript#transformer-example)
 * Generate files and typings
