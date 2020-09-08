@@ -2,7 +2,8 @@
 
 - [Description](#description)
 - [Options](#options)
-- [Example](#example)
+- [Create an entrypoint](#create-an-entrypoint)
+- [Transformer example](#transformer-example)
 
 ### Description
 
@@ -29,7 +30,25 @@ type Options = {
 type Visitor = (node: ts.Node, factory: ts.NodeFactory) => ts.Node | undefined
 ```
 
-### Example
+### Create an entrypoint
+
+```ts
+export default CreateWebpackConfig({
+
+  onAssetsUpdate(config) {
+
+    const styles = pipeline.source.add("app/scripts")
+    views.file.add("main.ts", {
+      cache: false,
+      tag: "entry:js"
+    })
+
+  }
+
+})
+```
+
+### Transformer example
 
 The example below shows how we convert `asset_url()` and `asset_path()` call into an URL from the manifest of the `asset-pipeline`.
 

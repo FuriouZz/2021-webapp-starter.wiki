@@ -2,6 +2,7 @@
 
 - [Description](#description)
 - [Options](#options)
+- [Create an entrypoint](#create-an-entrypoint)
 
 ### Description
 
@@ -145,3 +146,27 @@ type HTMLWebpackPluginOptions ={
   [option: string]: any;
 }
 ```
+
+### Create an entrypoint
+
+To use your HTML file as an entrypoint, you need to specify the tag `entry:html`.
+
+```ts
+export default CreateWebpackConfig({
+
+  onAssetsUpdate(config) {
+
+    const styles = pipeline.source.add("app/views")
+    views.file.add("**/*.html", {
+      cache: false,
+      tag: "entry:html"
+    })
+
+  }
+
+})
+```
+
+As your HTML file is a template of HTMLWebpackPlugin, `<script>` and `<link>` will be automatically added.
+
+See [HTMLWebpackPlugin documentation](https://github.com/jantimon/html-webpack-plugin).

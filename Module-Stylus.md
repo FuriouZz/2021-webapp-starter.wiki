@@ -2,6 +2,7 @@
 
 - [Description](#description)
 - [Setup](#setup)
+- [More information](#more-information)
 
 ### Description
 
@@ -24,3 +25,7 @@ Go to `config/modules.jsonc` and add these lines:
     }
   }
 ```
+
+### More information
+
+For more information, read the [CSS module documentation](Module-CSS)
