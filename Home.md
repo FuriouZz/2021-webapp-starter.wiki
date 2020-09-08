@@ -11,6 +11,8 @@ Why not use X framework or X starter ? Well I like tech, I like coding stuff and
 * Use `.vue` file
 * Create your own Typescript transform
 * Generate files and typings
+* [CSS modules](https://github.com/webpack-contrib/css-loader#modules)
+* [HTML creation simplified](https://github.com/jantimon/html-webpack-plugin)
 
 Check [Breaking Changes](Breaking-Changes)
 
