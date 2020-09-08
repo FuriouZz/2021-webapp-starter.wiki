@@ -9,7 +9,7 @@ Why not use X framework or X starter ? Well I like tech, I like coding stuff and
 * Environments renamed to `Targets`
 * PreRender your page with `Pre Render SPA` module
 * Use `.vue` file
-* Create your own Typescript transform
+* Create your own [Typescript transform](https://github.com/FuriouZz/2021-webapp-starter/wiki/Module-Typescript#transformer-example)
 * Generate files and typings
 * [CSS modules](https://github.com/webpack-contrib/css-loader#modules)
 * [HTML creation simplified](https://github.com/jantimon/html-webpack-plugin)
