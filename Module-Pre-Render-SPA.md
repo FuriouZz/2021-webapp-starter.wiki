@@ -96,9 +96,12 @@ type Options = {
 ```ts
 export default CreateWebpackConfig({
 
-  onModulesUpdate({ typescript, preRenderSPA, env }) {
+  onModulesUpdate({ assets, preRenderSPA, env }) {
     preRenderSPA.enabled = !env.server
     preRenderSPA.routes.push('/hello', '/hola')
+
+    // If you get path issues, do not forget to set the host 
+    // assets.pipeline.resolve.host = "/"
   },
 
   // ...
