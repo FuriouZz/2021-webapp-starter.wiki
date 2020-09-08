@@ -46,4 +46,4 @@ Check [html module](Module-HTML)
 
 ### CSS files are emitted automatically
 
-If you have CSS imported from `main.ts`, a `main.css` will be generated. If you want to export a global `.css` file, add an entry to [asset-pipeline](Module-Asset-Pipeline).
+If you have CSS imported from `main.ts`, a `main.css` will be generated. If you want to export a global `.css` file, add an entry to [asset-pipeline](Module-Asset-Pipeline) and it will be emitted into `bundle.css`.
