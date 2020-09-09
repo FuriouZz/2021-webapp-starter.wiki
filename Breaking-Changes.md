@@ -1,43 +1,81 @@
-- [`"@asset_url()"` and `"@asset_path()"` removed (removal)](#asset_url-and-asset_path-removed-removal)
-- [Vue template resolve `src/href/...` attributes (changes)](#vue-template-resolve-srchref-attributes-changes)
+- [`asset_url` and `asset_path` removed](#asset_url-and-asset_path-removed)
+  - [Stylus change](#stylus-change)
+  - [Javascript/Typescript change](#javascripttypescript-change)
+  - [HTML change](#html-change)
+- [Vue template resolve `src/href/...` attributes](#vue-template-resolve-srchref-attributes)
 - [Use `HTMLWebpackPlugin` to customize your html entry](#use-htmlwebpackplugin-to-customize-your-html-entry)
-- [CSS files are emitted automatically](#css-files-are-emitted-automatically)
 
-### `"@asset_url()"` and `"@asset_path()"` removed (removal)
+### `asset_url` and `asset_path` removed
 
-`"@asset_url()"` and `"@asset_path()"` are replaced by `asset_url()` and `asset_path()` calls replaced into a `require()` call.
+You do not need to call `asset_url` or `asset_path` anymore. You have to set the asset path relative to your file. If these example we got `app/scripts/main.ts` and `app/assets/flags.png` files.
 
+#### Stylus change
 
-Before:
+`url()` are resolved by [css-loader](https://github.com/webpack-contrib/css-loader).
+
+**Before**
+```stylus
+.image {
+  background-image: asset_url("flags.png");
+}
+```
+
+**After**
+```stylus
+.image {
+  background-image: url("../assets/flags.png");
+}
+```
+
+#### Javascript/Typescript change
+
+`require()` are resolved by [file-loader](https://github.com/webpack-contrib/file-loader).
+
+**Before**
 ```ts
 const flags = "@asset_url: flags.png"
 ```
 
-After:
+**After**
+```ts
+// This require returns a string at compilation
+const flags = require("../assets/flags.png")
+```
+
+In Typescript, it still exists transformers with the advantage of VSCode auto-completion.
+
+This code :
+
 ```ts
 const flags = asset_url("flags.png")
 ```
 
-Or you can directly use `require()`, but you must the relative path of the asset, not the key registered in `PAGE.ts`:
+is translated to :
 
 ```ts
 const flags = require("../assets/flags.png")
 ```
 
-The advantage of `asset_url()` over `require()` is autocompletion.
+#### HTML change
 
-### Vue template resolve `src/href/...` attributes (changes)
+`src` resolution is only done for `<template>` by `vue-loader`.
 
-If you use `.vue` files, you can directly set `src` attribute to your image/video/audio and all media tags. `asset_url()` and `asset_path()` are not required in Vue template.
+If you want a `.html` file as an entry point, rename it to `.ejs` and continue to use `<% asset_url("flags.png") %>`.
 
-Before:
+Exception for `js` and `css` entries auto-imported by the [HTML module](Module-HTML) with [HTMLWebpackPlugin](https://github.com/jantimon/html-webpack-plugin).
+
+### Vue template resolve `src/href/...` attributes
+
+If you use `.vue` files, you can directly set `src` attribute to your image/video/audio and all media tags. `asset_url()` and `asset_path()` are not required in Vue template. `src` resolution is only done by `vue-loader`.
+
+**Before**
 ```html
-<img :src="asset_url('assets/flags.png')">
+<img :src="asset_url('flags.png')">
 ```
 
-After:
+**After**
 ```html
-<img src="flags.png">
+<img src="../assets/flags.png">
 ```
 
 ### Use `HTMLWebpackPlugin` to customize your html entry
