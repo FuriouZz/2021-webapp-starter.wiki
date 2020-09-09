@@ -11,8 +11,8 @@ Why not use X framework or X starter ? Well I like tech, I like coding stuff and
 * Use `.vue` file
 * Create your own [Typescript transform](https://github.com/FuriouZz/2021-webapp-starter/wiki/Module-Typescript#transformer-example)
 * Generate files and typings
-* [CSS modules](https://github.com/webpack-contrib/css-loader#modules)
-* [HTML creation simplified](https://github.com/jantimon/html-webpack-plugin)
+* [CSS modules](Module-CSS#css-modules)
+* [HTML creation simplified](Module-HTML)
 
 Check [Breaking Changes](Breaking-Changes)
 
