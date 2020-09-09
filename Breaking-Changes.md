@@ -1,9 +1,7 @@
 - [`asset_url` and `asset_path` removed](#asset_url-and-asset_path-removed)
   - [Stylus change](#stylus-change)
   - [Javascript/Typescript change](#javascripttypescript-change)
-  - [HTML change](#html-change)
 - [Vue template resolve `src/href/...` attributes](#vue-template-resolve-srchref-attributes)
-- [Use `HTMLWebpackPlugin` to customize your html entry](#use-htmlwebpackplugin-to-customize-your-html-entry)
 
 ### `asset_url` and `asset_path` removed
 
@@ -56,14 +54,6 @@ is translated to :
 const flags = require("../assets/flags.png")
 ```
 
-#### HTML change
-
-`src` resolution is only done for `<template>` by `vue-loader`.
-
-If you want a `.html` file as an entry point, rename it to `.ejs` and continue to use `<% asset_url("flags.png") %>`.
-
-Exception for `js` and `css` entries auto-imported by the [HTML module](Module-HTML) with [HTMLWebpackPlugin](https://github.com/jantimon/html-webpack-plugin).
-
 ### Vue template resolve `src/href/...` attributes
 
 If you use `.vue` files, you can directly set `src` attribute to your image/video/audio and all media tags. `asset_url()` and `asset_path()` are not required in Vue template. `src` resolution is only done by `vue-loader`.
@@ -77,7 +67,3 @@ If you use `.vue` files, you can directly set `src` attribute to your image/vide
 ```html
 <img src="../assets/flags.png">
 ```
-
-### Use `HTMLWebpackPlugin` to customize your html entry
-
-Check [html module](Module-HTML)

@@ -12,7 +12,6 @@ Why not use X framework or X starter ? Well I like tech, I like coding stuff and
 * Create your own [Typescript transform](https://github.com/FuriouZz/2021-webapp-starter/wiki/Module-Typescript#transformer-example)
 * Generate files and typings
 * [CSS modules](Module-CSS#css-modules)
-* [HTML creation simplified](Module-HTML)
 
 Check [Breaking Changes](Breaking-Changes)
 
@@ -34,7 +33,6 @@ Check [Breaking Changes](Breaking-Changes)
 * [CSS](Module-CSS)
 * [EJS](Module-EJS)
 * [File Generator](Module-File-Generator)
-* [HTML](Module-HTML)
 * [i18n](Module-i18n)
 * [Page Data](Module-Page-Data)
 * [Pre Render SPA](Module-Pre-Render-SPA)

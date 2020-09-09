@@ -6,9 +6,7 @@
 
 ### Description
 
-TODO
-
-See documentation [Asset-pipeline](https://github.com/wk-js/asset-pipeline/tree/v3)
+See documentation [Asset-pipeline](https://github.com/wk-js/asset-pipeline/)
 
 ### Options
 
@@ -16,7 +14,6 @@ See documentation [Asset-pipeline](https://github.com/wk-js/asset-pipeline/tree/
 type Options = {
   assets: {
     pipeline: Pipeline,
-    appSource: Source,
     rules: {
       file: RuleSetConditions,
       raw: RuleSetConditions,
@@ -36,7 +33,7 @@ type RuleSetConditions = string | RegExp | ((path: string) => boolean)
     const { pipeline } = config.assets
 
     // Change output
-    pipeline.resolve.output("dist")
+    pipeline.resolve.output.set("dist")
 
     // Typescript
     const scripts = pipeline.source.add("app/scripts")
@@ -48,9 +45,9 @@ type RuleSetConditions = string | RegExp | ((path: string) => boolean)
 
     // Views
     const views = pipeline.source.add("app/views")
-    views.file.ignore("**/_*.ejs") // Ignore partials
-    views.file.add("**/*.ejs", {
-      output: { ext: ".html" },
+    views.file.ignore("**/_*.html.ejs") // Ignore partials
+    views.file.add("**/*.html.ejs", {
+      output: { ext: "" }, // Remove .ejs
       cache: false,
       tag: 'entry:html' // This HTMLWebpackPlugin entry
     })
