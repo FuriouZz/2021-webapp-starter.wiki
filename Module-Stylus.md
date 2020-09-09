@@ -29,4 +29,5 @@ Go to `config/modules.jsonc` and add these lines:
 ### More information
 
 This module share the same options as [CSS module](Module-CSS) but under the `stylus` configuration name.
+
 For more information, read the [CSS module documentation](Module-CSS).
