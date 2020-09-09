@@ -43,7 +43,7 @@ type RuleSetConditions = string | RegExp | ((path: string) => boolean)
     scripts.file.add("main.ts", {
       output: { ext: ".js" },
       cache: config.env.cache,
-      tag: 'entry', // This is a Webpack entry
+      tag: 'entry:js', // This is a Webpack entry
     })
 
     // Views
@@ -52,7 +52,7 @@ type RuleSetConditions = string | RegExp | ((path: string) => boolean)
     views.file.add("**/*.ejs", {
       output: { ext: ".html" },
       cache: false,
-      tag: 'html' // This HTMLWebpackPlugin entry
+      tag: 'entry:html' // This HTMLWebpackPlugin entry
     })
 
     // Stylus
@@ -60,7 +60,7 @@ type RuleSetConditions = string | RegExp | ((path: string) => boolean)
     styles.file.add("common.styl", {
       output: { ext: ".css" },
       cache: config.env.cache,
-      tag: 'entry' // This is a Webpack entry
+      tag: 'entry:css' // This is a Webpack entry
     })
 
     // Assets
