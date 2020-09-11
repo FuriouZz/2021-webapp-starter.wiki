@@ -30,10 +30,15 @@ Same for `ejs()`
 
 **Before**
 ```ts
-const target= ejs("env.target")
+const target = "@ejs: env.target"
 ```
 
 **After**
 ```ts
-const flags = "development"
+const target = ejs("env.target")
+```
+
+**After compilation**
+```ts
+const target = "development"
 ```
