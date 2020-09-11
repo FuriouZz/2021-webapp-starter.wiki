@@ -26,7 +26,8 @@ const flags = asset_url("flags.png")
 const flags = "/assets/flags.png"
 ```
 
-Same for `ejs`
+Same for `ejs()`
+
 **Before**
 ```ts
 const target= ejs("env.target")
