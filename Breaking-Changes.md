@@ -1,33 +1,17 @@
-- [`asset_url` and `asset_path` removed](#asset_url-and-asset_path-removed)
-  - [Stylus change](#stylus-change)
-  - [Javascript/Typescript change](#javascripttypescript-change)
-- [Vue template resolve `src/href/...` attributes](#vue-template-resolve-srchref-attributes)
+- [`@asset_*` transform removed](#asset_-transform-removed)
+  - [Typescript changes](#typescript-changes)
+  - [Stylus changes](#stylus-changes)
+  - [HTML changes](#html-changes)
 
-### `asset_url` and `asset_path` removed
+### `@asset_*` transform removed
 
-You do not need to call `asset_url` or `asset_path` anymore. You have to set the asset path relative to your file. If these example we got `app/scripts/main.ts` and `app/assets/flags.png` files.
+`@asset_*` has been removed. Prefer the `asset_*` transformer.
 
-#### Stylus change
+The `asset_*` call resolve the path then load the appropriate Webpack loader.
 
-`url()` are resolved by [css-loader](https://github.com/webpack-contrib/css-loader).
+In our example, we resolve `app/assets/flags.png`, it will be processed by `file-loader` and copied to `public/assets/flags.png`.
 
-**Before**
-```stylus
-.image {
-  background-image: asset_url("flags.png");
-}
-```
-
-**After**
-```stylus
-.image {
-  background-image: url("../assets/flags.png");
-}
-```
-
-#### Javascript/Typescript change
-
-`require()` are resolved by [file-loader](https://github.com/webpack-contrib/file-loader).
+#### Typescript changes
 
 **Before**
 ```ts
@@ -36,34 +20,40 @@ const flags = "@asset_url: flags.png"
 
 **After**
 ```ts
-// This require returns a string at compilation
-const flags = require("../assets/flags.png")
-```
-
-In Typescript, it still exists transformers with the advantage of VSCode auto-completion.
-
-This code :
-
-```ts
+// It returns a string at compilation
 const flags = asset_url("flags.png")
 ```
 
-is translated to :
+`asset_*` are replaced by a `require()` call.
 
 ```ts
+// It returns a string at compilation
 const flags = require("../assets/flags.png")
 ```
 
-### Vue template resolve `src/href/...` attributes
+#### Stylus changes
 
-If you use `.vue` files, you can directly set `src` attribute to your image/video/audio and all media tags. `asset_url()` and `asset_path()` are not required in Vue template. `src` resolution is only done by `vue-loader`.
+`url()` are resolved by [css-loader](https://github.com/webpack-contrib/css-loader).
 
-**Before**
-```html
-<img :src="asset_url('flags.png')">
+**You can use:**
+```stylus
+.image {
+  background-image: asset_url("flags.png");
+}
 ```
 
-**After**
+**Or:**
+```stylus
+.image {
+  background-image: url("../assets/flags.png");
+}
+```
+
+#### HTML changes
+
+Enable the ejs module to access `asset_*` helpers
+
+**You can use:**
 ```html
-<img src="../assets/flags.png">
+<img src="<%= asset_url('flags.png') %>">
 ```
