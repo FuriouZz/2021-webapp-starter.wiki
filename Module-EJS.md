@@ -61,12 +61,6 @@ In this example, we expose `asset-pipeline` helpers and `env` variables:
         return assets.pipeline.resolve.getUrl(path, { from: from || source_path })
       }
     }
-
-    // Add environment variable
-    ejs.data["env"] = {
-      target: env.target,
-      host: env.host,
-    }
   }
 ```
 

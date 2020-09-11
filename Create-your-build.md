@@ -63,10 +63,7 @@ export default CreateWebpackConfig({
     const assets = pipeline.source.add("app/assets")
     assets.file.add("**/*", {
       output: { dir: "assets/#{output.dir}" },
-      cache: env.cache ? {
-        dir: "assets/#{output.dir}",
-        name: "#{output.name}-#{output.hash}",
-      } : false,
+      cache: { dir: "assets/#{output.dir}", name: "#{output.name}-#{output.hash}" },
       tag: "asset",
     })
   },

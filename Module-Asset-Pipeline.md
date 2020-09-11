@@ -35,6 +35,9 @@ type RuleSetConditions = string | RegExp | ((path: string) => boolean)
     // Change output
     pipeline.resolve.output.set("dist")
 
+    // Enable cache
+    pipeline.cache.enabled = !config.env.server
+
     // Typescript
     const scripts = pipeline.source.add("app/scripts")
     scripts.file.add("main.ts", {
