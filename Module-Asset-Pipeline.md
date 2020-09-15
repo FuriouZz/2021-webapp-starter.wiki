@@ -8,6 +8,8 @@
 
 See documentation [Asset-pipeline](https://github.com/wk-js/asset-pipeline/)
 
+### Why not use Webpack `require()`, `import` or `import()`
+
 ### Options
 
 ```ts
