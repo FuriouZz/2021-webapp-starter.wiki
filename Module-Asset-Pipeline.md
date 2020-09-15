@@ -1,6 +1,7 @@
 **This module is added by default.**
 
 - [Description](#description)
+- [Why not use Webpack `require()`, `import` or `import()`](#why-not-use-webpack-require-import-or-import)
 - [Options](#options)
 - [Example](#example)
 
@@ -9,6 +10,14 @@
 See documentation [Asset-pipeline](https://github.com/wk-js/asset-pipeline/)
 
 ### Why not use Webpack `require()`, `import` or `import()`
+
+Webpack is Javascript-centric. Every `require` call resolve the path, load the module and wrap the content with Javascript wrapper. It can be useful to get this feature for some assets imported in Javascript, but sometime we only want a path to that asset and use the benefice of HTTP requests. Some case where AssetPipeline is better.
+
+* It gives a clear manifest of your assets
+* It creates a relative and an output path of your asset on fly
+* Copy/paste/symlink use a different pattern
+* Copy/paste/symlink are performed only on updated files (based on mtime)
+* Does not need any webpack loader, plugin or javascript transformation.
 
 ### Options
 
