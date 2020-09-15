@@ -17,7 +17,6 @@ Webpack is Javascript-centric. Every `require` call resolve the path, load the m
 * It creates a relative and an output path of your asset on fly
 * Copy/paste/symlink use a different pattern
 * Copy/paste/symlink are performed only on updated files (based on mtime)
-* Does not need any webpack loader, plugin or javascript transformation.
 
 ### Options
 
