@@ -19,7 +19,7 @@ Check [Breaking Changes](Breaking-Changes)
 
 * [Sample](https://github.com/FuriouZz/2021-webapp-starter/tree/master)
 * [Minimal](https://github.com/FuriouZz/2021-webapp-starter/tree/minimal)
-* [Vue](https://github.com/FuriouZz/2021-webapp-starter/tree/vue)
+* [Vue + Prerender SPA](https://github.com/FuriouZz/2021-webapp-starter/tree/vue)
 
 ## General
 
