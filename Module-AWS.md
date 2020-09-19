@@ -26,7 +26,7 @@ Go to `config/modules.jsonc` and add these lines:
 ```ts
 type Options = {
   aws: {
-    // Enable deployment after compilation
+    // Enable deployment after compilation (Default: false)
     enabled: boolean
 
     // Does not execute any command, only prints

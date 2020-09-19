@@ -19,10 +19,6 @@ Go to `config/modules.jsonc` and add these lines:
     "dependencies": {
       "vue": "2.6.12",
       "vue-router": "^3.4.3"
-    },
-    "devDependencies": {
-      "vue-loader": "15.9.3",
-      "vue-template-compiler": "2.6.12"
     }
   }
 ```
@@ -30,10 +26,5 @@ Go to `config/modules.jsonc` and add these lines:
 ### Options
 
 ```ts
-type Options = {
-  vue: {
-    shadowMode: boolean,
-    productionMode: boolean
-  }
-}
+type Options = {}
 ```

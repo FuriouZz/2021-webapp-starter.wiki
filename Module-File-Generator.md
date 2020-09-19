@@ -41,6 +41,7 @@ Here an example of how we declare `asset_path` and `asset_url` function globally
         content += `declare global {\n`
         content += `  export function asset_path(key: keyof typeof PAGE["assets"]): string\n`
         content += `  export function asset_url(key: keyof typeof PAGE["assets"]): string\n`
+        content += `  export function asset_filter(key: string): string\n`
         content += `}\n`
         return content
       }

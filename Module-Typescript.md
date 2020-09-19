@@ -36,13 +36,10 @@ type Visitor = (node: ts.Node, factory: ts.NodeFactory) => ts.Node | undefined
 export default CreateWebpackConfig({
 
   onAssetsUpdate(config) {
-
     const styles = pipeline.source.add("app/scripts")
     views.file.add("main.ts", {
-      cache: false,
       tag: "entry:js"
     })
-
   }
 
 })

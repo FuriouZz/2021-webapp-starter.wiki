@@ -47,22 +47,13 @@ In this example, we expose `asset-pipeline` helpers and `env` variables:
 ```ts
   onModulesUpdate({ ejs, assets, env }) {
     // Add asset_path() helper
-    ejs.helpers.asset_path = function () {
-      const source_path = this.context.resourcePath
+    ejs.helpers.toto = function () {
       return function (path: string, from?: string) {
-        return assets.pipeline.resolve.getPath(path, { from: from || source_path })
+        return "hello toto"
       }
     }
 
-    // Add asset_url() helper
-    ejs.helpers.asset_url = function () {
-      const source_path = this.context.resourcePath
-      return function (path: string, from?: string) {
-        return assets.pipeline.resolve.getUrl(path, { from: from || source_path })
-      }
-    }
-
-    ejs.data['env'] = { host: env.host, target: env.target }
+    ejs.data.tutu = "hello tutu"
   }
 ```
 
@@ -70,9 +61,8 @@ Now you can use it
 
 ```ejs
 <div>
-  <%= env.target %>
-  <%= env.host %>
-  <img src="<%= asset_url("flags.png") %>">
+  <%= tutu %>
+  <%= toto("flags.png") %>
 </div>
 ```
 
@@ -135,12 +125,12 @@ layout: _layout.html.ejs
 
 ### With `typescript` transformer
 
-Thanks to the typescript, you can use the `@ejs:` transformation.
+Thanks to the typescript, you can use the `ejs()` transformation.
 
 For example, this string:
 
 ```ts
-const target = "@ejs: env.target"
+const target = ejs("env.target")
 ```
 
 will be rendered as below after compilation
@@ -158,13 +148,13 @@ const target = "release"
 By default, these `env` is exposed:
 
 ```ts
-const target = "@ejs: env.target"
-const host = "@ejs: env.host"
-const env = JSON.parse("@ejs: env")
+const target = ejs("env.target")
+const host = ejs("env.host")
+const env = JSON.parse(ejs("env"))
 ```
 
 You have access to helpers too.
 
 ```ts
-const assets = JSON.parse("@ejs: include('myasset.svg')")
+const assets = ejs("include('myasset.svg')")
 ```

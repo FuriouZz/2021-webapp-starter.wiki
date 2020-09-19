@@ -26,7 +26,7 @@ Options available:
 ```ts
 type Options = {
   zip: {
-    // Enable zip at the end of webpack compilation
+    // Enable zip at the end of webpack compilation (Default: false)
     enabled: boolean,
 
     // File/directory pattern to exclude

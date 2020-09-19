@@ -31,23 +31,20 @@ export default CreateWebpackConfig({
 
   // With this hook, you set your file entries and assets to resolve and copy
   onAssetsUpdate({ env, modules, pipeline, mainSource }) {
-    // Change output
-    pipeline.resolve.output("public")
-
     // Typescript
     const script = pipeline.source.add("app/scripts")
     script.file.add("main.ts", {
       output: { ext: ".js" },
-      cache: env.cache,
-      tag: 'entry',
+      tag: 'entry:js',
     })
+
+    pipeline.shadow.addFile("main.css")
 
     // Styles
     const styles = pipeline.source.add("app/styles")
     styles.file.add("main.styl", {
       output: { ext: ".css" },
-      cache: env.cache,
-      tag: 'entry'
+      tag: 'entry:css'
     })
 
     // Views
@@ -56,14 +53,13 @@ export default CreateWebpackConfig({
     views.file.add("**/*.ejs", {
       output: { ext: ".html" },
       cache: false,
-      tag: 'html'
+      tag: 'entry:html'
     })
 
     // Assets
     const assets = pipeline.source.add("app/assets")
     assets.file.add("**/*", {
-      output: { dir: "assets/#{output.dir}" },
-      cache: { dir: "assets/#{output.dir}", name: "#{output.name}-#{output.hash}" },
+      baseDir: "assets",
       tag: "asset",
     })
   },

@@ -17,9 +17,8 @@
 * `config/build.ts` configure build configuration
 * `config/modules.jsonc` enable/disable modules (JSON with Comments)
 * `config/tsconfig.json` for `./config` (Updated automatically at each module activation)
-* `config/workflow` Main configuration code
 * `config/modules` Custom modules
+* `config/modules/defaults.jsonc` Defaults modules
 * `config/modules/modules.ts` Custom modules typings and imports (Updated automatically at each module activation)
-* `config/workflow/modules` Default modules
-* `config/workflow/modules/modules.ts` Default modules typings and imports
+* `config/workflow` Main configuration code
 * `config/workflow/webpack.ts` Default Webpack config

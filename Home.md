@@ -15,15 +15,10 @@ Why not use X framework or X starter ? Well I like tech, I like coding stuff and
 
 Check [Breaking Changes](Breaking-Changes)
 
-## Why AssetPipeline instead of Webpack `require()`, `import` or `import()`
-
-Check [Asset Pipeline module](Module-Asset-Pipeline#why-not-use-webpack-require-import-or-import)
-
 ## Starters
 
-* [Empty](https://github.com/FuriouZz/2021-webapp-starter/tree/master)
+* [Sample](https://github.com/FuriouZz/2021-webapp-starter/tree/master)
 * [Minimalist](https://github.com/FuriouZz/2021-webapp-starter/tree/minimal)
-* [Vue](https://github.com/FuriouZz/2021-webapp-starter/tree/vue)
 
 ## General
 

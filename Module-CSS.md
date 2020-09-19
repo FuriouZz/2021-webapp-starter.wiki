@@ -111,7 +111,6 @@ export default CreateWebpackConfig({
 
     const styles = pipeline.source.add("app/styles")
     styles.file.add("**/*.css", {
-      cache: config.env.cache,
       tag: "entry:css"
     })
 

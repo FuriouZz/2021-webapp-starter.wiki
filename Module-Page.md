@@ -12,7 +12,7 @@ This module append data to `PAGE` variable. This module works with `file-generat
 
 ```ts
 type Options = {
-  pageData: {
+  page: {
     filename: string,
     datas: PageDataFunction[]
   }
@@ -29,7 +29,7 @@ The example below shows how the manifest of the `asset-pipeline` is exposed.
 // ...
 
   onModulesUpdate({ assets }) {
-    config.pageData.datas.push(async (data) => {
+    config.page.datas.push(async (data) => {
       assets.pipeline.fetch(true)
       const entries = Object.entries(assets.pipeline.manifest.export("output_key"))
       const outputs: Record<string, { path: string, url: string }> = {}

@@ -16,7 +16,13 @@ It needs an `Options` type and to be declared at `config/modules/my-module/modul
     "dependencies": {},
 
     // Add needed development packages
-    "devDependencies": {}
+    "devDependencies": {},
+
+    // This module can be enabled only if required module are enabled
+    "require": [],
+
+    // This module can override some module when enabled
+    "override": {}
   }
 
   // ...
