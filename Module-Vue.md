@@ -17,8 +17,8 @@ Go to `config/modules.jsonc` and add these lines:
     "enabled": true,
     "path": "modules/vue",
     "dependencies": {
-      "vue": "2.6.12",
-      "vue-router": "^3.4.3"
+      "vue": "^3.0.0",
+       "vue-router": "^4.0.0-beta.10"
     }
   }
 ```
